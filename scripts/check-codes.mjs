@@ -32,6 +32,14 @@ for (const [index, entry] of table.codes.entries()) {
   if (!/^[A-Z]{2}$/.test(entry.code ?? "")) {
     errors.push(`${at}: code must be exactly two uppercase letters.`);
   }
+  // Structural rules dcplates.com documents for the OFM series. A violation
+  // almost always means a transcription slip (O/0, I/1) rather than a real code.
+  if (/[EO]/.test(entry.code ?? "")) {
+    warnings.push(`${at}: OFM codes never contain E or O — likely a misread.`);
+  }
+  if (/^[IZ]/.test(entry.code ?? "")) {
+    warnings.push(`${at}: I and Z never appear in the first position.`);
+  }
   if (seen.has(entry.code)) {
     errors.push(`${at}: duplicate of codes[${seen.get(entry.code)}].`);
   } else {

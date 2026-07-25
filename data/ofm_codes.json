@@ -1,149 +1,100 @@
 {
   "schemaVersion": 2,
-  "complete": false,
+  "complete": true,
   "expectedEntries": 214,
-  "sourceNote": "PARTIAL SEED. The reconciled 214-entry table described in MIK-3 was not attached to the issue and is not in the repo. Every entry below is transcribed from facts stated explicitly in MIK-3 itself — no codes have been inferred or invented, because OFM codes are deliberately non-mnemonic and cannot be derived. Replace this file wholesale with the real reconciled table (same schema) when it is located.",
+  "sourceNote": "Reconciled from dcplates.com/OFMcodes.htm and pl8s.com/diplo.htm by scripts/build-codes.mjs. Neither source is authoritative: the State Department does not publish OFM code assignments. Regenerate with `npm run build:codes`.",
   "caveats": [
     "OFM codes are compiled from observation; not authoritative.",
-    "Primary source (dcplates.com) admits the data is largely ~25 years old as of 2015.",
+    "dcplates.com notes that as of early 2015 most of its data was already about 25 years old, dating from when 1984 baseplates were still in use. Many codes have likely been reassigned since.",
     "Codes get reassigned silently (USSR SX->FC 1986, Iraq TS->BZ 1986, South Africa FY->BL 1986).",
+    "No OFM code contains the letters E or O, and I and Z never appear in the first position.",
     "Known countries with no recorded code: Kiribati, Liechtenstein, San Marino, Tuvalu."
   ],
   "codes": [
+    {
+      "code": "AA",
+      "status": "active",
+      "kind": "state",
+      "country": "DR Congo",
+      "iso2": "CD",
+      "note": "dcplates.com records this code as DR Congo; pl8s.com records it as Congo."
+    },
+    {
+      "code": "AC",
+      "status": "active",
+      "kind": "state",
+      "country": "Côte d’Ivoire",
+      "iso2": "CI"
+    },
+    {
+      "code": "AF",
+      "status": "active",
+      "kind": "state",
+      "country": "Japan",
+      "iso2": "JP"
+    },
+    {
+      "code": "AH",
+      "status": "active",
+      "kind": "state",
+      "country": "Madagascar",
+      "iso2": "MG"
+    },
+    {
+      "code": "AJ",
+      "status": "active",
+      "kind": "state",
+      "country": "Panama",
+      "iso2": "PA"
+    },
+    {
+      "code": "AK",
+      "status": "active",
+      "kind": "state",
+      "country": "Cape Verde",
+      "iso2": "CV"
+    },
+    {
+      "code": "AQ",
+      "status": "active",
+      "kind": "state",
+      "country": "Syria",
+      "iso2": "SY"
+    },
+    {
+      "code": "AU",
+      "status": "active",
+      "kind": "state",
+      "country": "Uganda",
+      "iso2": "UG"
+    },
     {
       "code": "AV",
       "status": "active",
       "kind": "state",
       "country": "Israel",
-      "iso2": "IL",
-      "note": "One of six active codes recorded for Israel (AV/DI/FI/LH/PI/SG)."
+      "iso2": "IL"
     },
     {
-      "code": "DI",
+      "code": "AW",
       "status": "active",
-      "kind": "state",
-      "country": "Israel",
-      "iso2": "IL",
-      "note": "One of six active codes recorded for Israel (AV/DI/FI/LH/PI/SG)."
+      "kind": "organization",
+      "country": "Organization of African Unity",
+      "iso2": null
     },
     {
-      "code": "FI",
+      "code": "AX",
       "status": "active",
       "kind": "state",
-      "country": "Israel",
-      "iso2": "IL",
-      "note": "One of six active codes recorded for Israel (AV/DI/FI/LH/PI/SG)."
-    },
-    {
-      "code": "LH",
-      "status": "active",
-      "kind": "state",
-      "country": "Israel",
-      "iso2": "IL",
-      "note": "One of six active codes recorded for Israel (AV/DI/FI/LH/PI/SG)."
-    },
-    {
-      "code": "PI",
-      "status": "active",
-      "kind": "state",
-      "country": "Israel",
-      "iso2": "IL",
-      "note": "One of six active codes recorded for Israel (AV/DI/FI/LH/PI/SG)."
-    },
-    {
-      "code": "SG",
-      "status": "active",
-      "kind": "state",
-      "country": "Israel",
-      "iso2": "IL",
-      "note": "One of six active codes recorded for Israel (AV/DI/FI/LH/PI/SG)."
-    },
-    {
-      "code": "GN",
-      "status": "active",
-      "kind": "state",
-      "country": "Turkey",
-      "iso2": "TR",
-      "note": "One of four active codes recorded for Turkey (GN/JK/LG/XF)."
-    },
-    {
-      "code": "JK",
-      "status": "active",
-      "kind": "state",
-      "country": "Turkey",
-      "iso2": "TR",
-      "note": "One of four active codes recorded for Turkey (GN/JK/LG/XF)."
-    },
-    {
-      "code": "LG",
-      "status": "active",
-      "kind": "state",
-      "country": "Turkey",
-      "iso2": "TR",
-      "note": "One of four active codes recorded for Turkey (GN/JK/LG/XF)."
-    },
-    {
-      "code": "XF",
-      "status": "active",
-      "kind": "state",
-      "country": "Turkey",
-      "iso2": "TR",
-      "note": "One of four active codes recorded for Turkey (GN/JK/LG/XF)."
-    },
-    {
-      "code": "TC",
-      "status": "active",
-      "kind": "state",
-      "country": "Mali",
-      "iso2": "ML",
-      "note": "One of two active codes recorded for Mali (TC/TQ)."
-    },
-    {
-      "code": "TQ",
-      "status": "active",
-      "kind": "state",
-      "country": "Mali",
-      "iso2": "ML",
-      "note": "One of two active codes recorded for Mali (TC/TQ)."
-    },
-    {
-      "code": "KB",
-      "status": "active",
-      "kind": "state",
-      "country": "Monaco",
-      "iso2": "MC",
-      "note": "One of two active codes recorded for Monaco (KB/MQ)."
-    },
-    {
-      "code": "MQ",
-      "status": "active",
-      "kind": "state",
-      "country": "Monaco",
-      "iso2": "MC",
-      "note": "One of two active codes recorded for Monaco (KB/MQ)."
-    },
-    {
-      "code": "BZ",
-      "status": "active",
-      "kind": "state",
-      "country": "Iraq",
-      "iso2": "IQ",
-      "note": "Reassigned from TS in 1986."
+      "country": "Marshall Islands",
+      "iso2": "MH"
     },
     {
       "code": "BL",
       "status": "active",
       "kind": "state",
       "country": "South Africa",
-      "iso2": "ZA",
-      "note": "Reassigned from FY in 1986."
-    },
-    {
-      "code": "AW",
-      "status": "active",
-      "kind": "organization",
-      "country": "African Union",
-      "iso2": null
+      "iso2": "ZA"
     },
     {
       "code": "BW",
@@ -153,11 +104,145 @@
       "iso2": null
     },
     {
+      "code": "BY",
+      "status": "active",
+      "kind": "state",
+      "country": "Solomon Islands",
+      "iso2": "SB"
+    },
+    {
+      "code": "BZ",
+      "status": "active",
+      "kind": "state",
+      "country": "Iraq",
+      "iso2": "IQ"
+    },
+    {
+      "code": "CB",
+      "status": "active",
+      "kind": "state",
+      "country": "Cambodia",
+      "iso2": "KH"
+    },
+    {
+      "code": "CC",
+      "status": "active",
+      "kind": "state",
+      "country": "Ethiopia",
+      "iso2": "ET"
+    },
+    {
+      "code": "CG",
+      "status": "unconfirmed",
+      "kind": "state",
+      "country": "Marshall Islands",
+      "iso2": "MH",
+      "note": "dcplates.com's code list assigns CG to the Marshall Islands, but its own country index gives the Marshall Islands to AX alone, and pl8s.com does not list CG. Note the OFM code CG is unrelated to ISO 3166-1 CG (Republic of the Congo)."
+    },
+    {
+      "code": "CM",
+      "status": "active",
+      "kind": "state",
+      "country": "Micronesia",
+      "iso2": "FM"
+    },
+    {
       "code": "CN",
       "status": "active",
       "kind": "organization",
-      "country": "International organization staff",
+      "country": "International Organization staff vehicles",
       "iso2": null
+    },
+    {
+      "code": "CS",
+      "status": "active",
+      "kind": "state",
+      "country": "Afghanistan",
+      "iso2": "AF"
+    },
+    {
+      "code": "CT",
+      "status": "active",
+      "kind": "state",
+      "country": "Bhutan",
+      "iso2": "BT"
+    },
+    {
+      "code": "CU",
+      "status": "active",
+      "kind": "state",
+      "country": "Botswana",
+      "iso2": "BW"
+    },
+    {
+      "code": "CV",
+      "status": "active",
+      "kind": "state",
+      "country": "Myanmar",
+      "iso2": "MM"
+    },
+    {
+      "code": "CW",
+      "status": "active",
+      "kind": "state",
+      "country": "Cameroon",
+      "iso2": "CM"
+    },
+    {
+      "code": "CX",
+      "status": "active",
+      "kind": "state",
+      "country": "Burundi",
+      "iso2": "BI"
+    },
+    {
+      "code": "CY",
+      "status": "active",
+      "kind": "state",
+      "country": "China",
+      "iso2": "CN"
+    },
+    {
+      "code": "DA",
+      "status": "active",
+      "kind": "state",
+      "country": "Colombia",
+      "iso2": "CO"
+    },
+    {
+      "code": "DB",
+      "status": "active",
+      "kind": "state",
+      "country": "Costa Rica",
+      "iso2": "CR"
+    },
+    {
+      "code": "DC",
+      "status": "active",
+      "kind": "state",
+      "country": "Cuba",
+      "iso2": "CU"
+    },
+    {
+      "code": "DD",
+      "status": "active",
+      "kind": "state",
+      "country": "Cyprus",
+      "iso2": "CY"
+    },
+    {
+      "code": "DF",
+      "status": "active",
+      "kind": "state",
+      "country": "Dominican Republic",
+      "iso2": "DO"
+    },
+    {
+      "code": "DG",
+      "status": "active",
+      "kind": "state",
+      "country": "Ecuador",
+      "iso2": "EC"
     },
     {
       "code": "DH",
@@ -167,35 +252,187 @@
       "iso2": null
     },
     {
-      "code": "MF",
+      "code": "DI",
       "status": "active",
-      "kind": "organization",
-      "country": "International Monetary Fund",
-      "iso2": null
+      "kind": "state",
+      "country": "Israel",
+      "iso2": "IL"
     },
     {
-      "code": "SX",
-      "status": "discontinued",
+      "code": "DJ",
+      "status": "active",
       "kind": "state",
-      "country": "Soviet Union",
-      "iso2": null,
-      "note": "Reassigned to FC in 1986."
+      "country": "France",
+      "iso2": "FR"
+    },
+    {
+      "code": "DK",
+      "status": "active",
+      "kind": "state",
+      "country": "Greece",
+      "iso2": "GR"
+    },
+    {
+      "code": "DL",
+      "status": "active",
+      "kind": "state",
+      "country": "India",
+      "iso2": "IN"
+    },
+    {
+      "code": "DM",
+      "status": "active",
+      "kind": "state",
+      "country": "Iran",
+      "iso2": "IR"
+    },
+    {
+      "code": "DN",
+      "status": "active",
+      "kind": "state",
+      "country": "Denmark",
+      "iso2": "DK"
+    },
+    {
+      "code": "DP",
+      "status": "active",
+      "kind": "state",
+      "country": "Bangladesh",
+      "iso2": "BD"
+    },
+    {
+      "code": "DR",
+      "status": "active",
+      "kind": "state",
+      "country": "Slovakia",
+      "iso2": "SK"
+    },
+    {
+      "code": "DZ",
+      "status": "active",
+      "kind": "state",
+      "country": "Palau",
+      "iso2": "PW"
     },
     {
       "code": "FC",
       "status": "discontinued",
       "kind": "state",
-      "country": "Soviet Union",
+      "country": "U.S.S.R.",
       "iso2": null,
-      "note": "Took over from SX in 1986; discontinued with the dissolution of the USSR."
+      "note": "dcplates.com records this code as U.S.S.R.; pl8s.com records it as Ussr."
     },
     {
-      "code": "TS",
-      "status": "discontinued",
+      "code": "FF",
+      "status": "active",
       "kind": "state",
-      "country": "Iraq",
-      "iso2": "IQ",
-      "note": "Reassigned to BZ in 1986."
+      "country": "Antigua & Barbuda",
+      "iso2": "AG"
+    },
+    {
+      "code": "FG",
+      "status": "active",
+      "kind": "state",
+      "country": "Central African Republic",
+      "iso2": "CF"
+    },
+    {
+      "code": "FH",
+      "status": "active",
+      "kind": "state",
+      "country": "Ireland",
+      "iso2": "IE"
+    },
+    {
+      "code": "FI",
+      "status": "active",
+      "kind": "state",
+      "country": "Israel",
+      "iso2": "IL"
+    },
+    {
+      "code": "FJ",
+      "status": "active",
+      "kind": "state",
+      "country": "Lebanon",
+      "iso2": "LB"
+    },
+    {
+      "code": "FK",
+      "status": "active",
+      "kind": "state",
+      "country": "Kenya",
+      "iso2": "KE"
+    },
+    {
+      "code": "FL",
+      "status": "active",
+      "kind": "state",
+      "country": "Liberia",
+      "iso2": "LR"
+    },
+    {
+      "code": "FM",
+      "status": "active",
+      "kind": "state",
+      "country": "Libya",
+      "iso2": "LY"
+    },
+    {
+      "code": "FN",
+      "status": "active",
+      "kind": "state",
+      "country": "Malta",
+      "iso2": "MT"
+    },
+    {
+      "code": "FP",
+      "status": "active",
+      "kind": "state",
+      "country": "Morocco",
+      "iso2": "MA"
+    },
+    {
+      "code": "FR",
+      "status": "active",
+      "kind": "state",
+      "country": "Philippines",
+      "iso2": "PH"
+    },
+    {
+      "code": "FS",
+      "status": "active",
+      "kind": "state",
+      "country": "Netherlands",
+      "iso2": "NL"
+    },
+    {
+      "code": "FT",
+      "status": "active",
+      "kind": "state",
+      "country": "Qatar",
+      "iso2": "QA"
+    },
+    {
+      "code": "FV",
+      "status": "active",
+      "kind": "state",
+      "country": "Sri Lanka",
+      "iso2": "LK"
+    },
+    {
+      "code": "FW",
+      "status": "active",
+      "kind": "state",
+      "country": "Vatican City",
+      "iso2": "VA"
+    },
+    {
+      "code": "FX",
+      "status": "active",
+      "kind": "state",
+      "country": "Sierra Leone",
+      "iso2": "SL"
     },
     {
       "code": "FY",
@@ -203,79 +440,1005 @@
       "kind": "state",
       "country": "South Africa",
       "iso2": "ZA",
-      "note": "Reassigned to BL in 1986."
+      "note": "dcplates.com records this code as South Africa; pl8s.com records it as Algeria."
     },
     {
-      "code": "JM",
-      "status": "discontinued",
+      "code": "FZ",
+      "status": "active",
       "kind": "state",
-      "country": null,
-      "iso2": null,
-      "note": "Listed as discontinued in MIK-3; former assignee not recorded in the issue."
+      "country": "Suriname",
+      "iso2": "SR"
     },
     {
-      "code": "QY",
-      "status": "discontinued",
+      "code": "GC",
+      "status": "active",
       "kind": "state",
-      "country": null,
-      "iso2": null,
-      "note": "Listed as discontinued in MIK-3; former assignee not recorded in the issue."
+      "country": "Sweden",
+      "iso2": "SE"
     },
     {
-      "code": "TJ",
-      "status": "discontinued",
+      "code": "GD",
+      "status": "active",
       "kind": "state",
-      "country": null,
-      "iso2": null,
-      "note": "Listed as discontinued in MIK-3; former assignee not recorded in the issue."
+      "country": "Ukraine",
+      "iso2": "UA"
     },
     {
-      "code": "TK",
-      "status": "discontinued",
+      "code": "GG",
+      "status": "active",
       "kind": "state",
-      "country": null,
-      "iso2": null,
-      "note": "Listed as discontinued in MIK-3; former assignee not recorded in the issue."
+      "country": "Zambia",
+      "iso2": "ZM"
     },
     {
       "code": "GM",
       "status": "unconfirmed",
       "kind": "state",
-      "country": null,
+      "country": "Türkiye",
+      "iso2": "TR",
+      "note": "dcplates.com's country index lists Turkey as GM, JK, LG, XF, but its code list shows GN for Turkey. One of GM/GN is a transcription error and no third source breaks the tie."
+    },
+    {
+      "code": "GN",
+      "status": "active",
+      "kind": "state",
+      "country": "Türkiye",
+      "iso2": "TR"
+    },
+    {
+      "code": "GP",
+      "status": "active",
+      "kind": "state",
+      "country": "Albania",
+      "iso2": "AL"
+    },
+    {
+      "code": "GQ",
+      "status": "active",
+      "kind": "state",
+      "country": "North Korea",
+      "iso2": "KP"
+    },
+    {
+      "code": "GX",
+      "status": "active",
+      "kind": "state",
+      "country": "Vanuatu",
+      "iso2": "NH"
+    },
+    {
+      "code": "HB",
+      "status": "active",
+      "kind": "state",
+      "country": "Tonga",
+      "iso2": "TO"
+    },
+    {
+      "code": "HL",
+      "status": "active",
+      "kind": "state",
+      "country": "St. Lucia",
+      "iso2": "LC"
+    },
+    {
+      "code": "HN",
+      "status": "active",
+      "kind": "state",
+      "country": "Mongolia",
+      "iso2": "MN"
+    },
+    {
+      "code": "HV",
+      "status": "active",
+      "kind": "state",
+      "country": "Belgium",
+      "iso2": "BE"
+    },
+    {
+      "code": "HW",
+      "status": "active",
+      "kind": "state",
+      "country": "Guatemala",
+      "iso2": "GT"
+    },
+    {
+      "code": "HX",
+      "status": "active",
+      "kind": "state",
+      "country": "Benin",
+      "iso2": "BJ"
+    },
+    {
+      "code": "HY",
+      "status": "active",
+      "kind": "state",
+      "country": "Guinea-Bissau",
+      "iso2": "GW"
+    },
+    {
+      "code": "HZ",
+      "status": "active",
+      "kind": "state",
+      "country": "Haiti",
+      "iso2": "HT"
+    },
+    {
+      "code": "JB",
+      "status": "active",
+      "kind": "state",
+      "country": "Honduras",
+      "iso2": "HN"
+    },
+    {
+      "code": "JC",
+      "status": "active",
+      "kind": "state",
+      "country": "Kuwait",
+      "iso2": "KW"
+    },
+    {
+      "code": "JD",
+      "status": "active",
+      "kind": "state",
+      "country": "Mauritius",
+      "iso2": "MU"
+    },
+    {
+      "code": "JF",
+      "status": "active",
+      "kind": "state",
+      "country": "Nigeria",
+      "iso2": "NG"
+    },
+    {
+      "code": "JG",
+      "status": "active",
+      "kind": "state",
+      "country": "Portugal",
+      "iso2": "PT"
+    },
+    {
+      "code": "JH",
+      "status": "active",
+      "kind": "state",
+      "country": "Somalia",
+      "iso2": "SO"
+    },
+    {
+      "code": "JJ",
+      "status": "active",
+      "kind": "state",
+      "country": "Chad",
+      "iso2": "TD"
+    },
+    {
+      "code": "JK",
+      "status": "active",
+      "kind": "state",
+      "country": "Türkiye",
+      "iso2": "TR"
+    },
+    {
+      "code": "JM",
+      "status": "discontinued",
+      "kind": "state",
+      "country": "Yugoslavia",
       "iso2": null,
-      "note": "Listed as unconfirmed in MIK-3; assignee not recorded in the issue."
+      "note": "Yugoslavia dissolved; the code is not currently issued."
+    },
+    {
+      "code": "JP",
+      "status": "active",
+      "kind": "state",
+      "country": "Tunisia",
+      "iso2": "TN"
+    },
+    {
+      "code": "JQ",
+      "status": "active",
+      "kind": "state",
+      "country": "Togo",
+      "iso2": "TG"
+    },
+    {
+      "code": "JS",
+      "status": "active",
+      "kind": "state",
+      "country": "Slovenia",
+      "iso2": "SI"
+    },
+    {
+      "code": "KB",
+      "status": "active",
+      "kind": "state",
+      "country": "Monaco",
+      "iso2": "MC"
+    },
+    {
+      "code": "KD",
+      "status": "active",
+      "kind": "state",
+      "country": "Eritrea",
+      "iso2": "ER"
+    },
+    {
+      "code": "KG",
+      "status": "active",
+      "kind": "state",
+      "country": "Equatorial Guinea",
+      "iso2": "GQ"
+    },
+    {
+      "code": "KH",
+      "status": "active",
+      "kind": "state",
+      "country": "Hungary",
+      "iso2": "HU"
+    },
+    {
+      "code": "KJ",
+      "status": "active",
+      "kind": "state",
+      "country": "Lithuania",
+      "iso2": "LT"
+    },
+    {
+      "code": "KK",
+      "status": "active",
+      "kind": "state",
+      "country": "Fiji",
+      "iso2": "FJ"
+    },
+    {
+      "code": "KL",
+      "status": "active",
+      "kind": "state",
+      "country": "Jordan",
+      "iso2": "JO"
+    },
+    {
+      "code": "KM",
+      "status": "active",
+      "kind": "state",
+      "country": "Jamaica",
+      "iso2": "JM"
+    },
+    {
+      "code": "KN",
+      "status": "active",
+      "kind": "state",
+      "country": "Gabon",
+      "iso2": "GA"
+    },
+    {
+      "code": "KP",
+      "status": "active",
+      "kind": "state",
+      "country": "Luxembourg",
+      "iso2": "LU"
+    },
+    {
+      "code": "KR",
+      "status": "active",
+      "kind": "state",
+      "country": "Malaysia",
+      "iso2": "MY"
+    },
+    {
+      "code": "KS",
+      "status": "active",
+      "kind": "state",
+      "country": "Mexico",
+      "iso2": "MX"
+    },
+    {
+      "code": "KT",
+      "status": "active",
+      "kind": "state",
+      "country": "Namibia",
+      "iso2": "NA"
+    },
+    {
+      "code": "KU",
+      "status": "active",
+      "kind": "state",
+      "country": "São Tomé & Príncipe",
+      "iso2": "ST"
+    },
+    {
+      "code": "KV",
+      "status": "active",
+      "kind": "state",
+      "country": "Saudi Arabia",
+      "iso2": "SA"
+    },
+    {
+      "code": "KW",
+      "status": "active",
+      "kind": "state",
+      "country": "Seychelles",
+      "iso2": "SC"
+    },
+    {
+      "code": "KX",
+      "status": "active",
+      "kind": "state",
+      "country": "Sudan",
+      "iso2": "SD"
+    },
+    {
+      "code": "LC",
+      "status": "active",
+      "kind": "state",
+      "country": "Venezuela",
+      "iso2": "VE"
+    },
+    {
+      "code": "LD",
+      "status": "active",
+      "kind": "state",
+      "country": "Vietnam",
+      "iso2": "VD"
+    },
+    {
+      "code": "LG",
+      "status": "active",
+      "kind": "state",
+      "country": "Türkiye",
+      "iso2": "TR"
+    },
+    {
+      "code": "LH",
+      "status": "active",
+      "kind": "state",
+      "country": "Israel",
+      "iso2": "IL"
     },
     {
       "code": "LJ",
       "status": "unconfirmed",
       "kind": "state",
-      "country": null,
+      "country": "Israel",
+      "iso2": "IL",
+      "note": "Recorded by pl8s.com only; dcplates.com does not list this code."
+    },
+    {
+      "code": "LK",
+      "status": "active",
+      "kind": "organization",
+      "country": "European Union",
+      "iso2": null
+    },
+    {
+      "code": "LM",
+      "status": "active",
+      "kind": "state",
+      "country": "North Macedonia",
+      "iso2": "MK"
+    },
+    {
+      "code": "LR",
+      "status": "active",
+      "kind": "state",
+      "country": "Bosnia and Herzegovina",
+      "iso2": "BA"
+    },
+    {
+      "code": "LW",
+      "status": "active",
+      "kind": "state",
+      "country": "Germany",
+      "iso2": "DD",
+      "note": "dcplates.com records this code as Germany; pl8s.com records it as West Germany."
+    },
+    {
+      "code": "MF",
+      "status": "active",
+      "kind": "organization",
+      "country": "International Monetary Fund",
+      "iso2": null
+    },
+    {
+      "code": "MK",
+      "status": "active",
+      "kind": "state",
+      "country": "Djibouti",
+      "iso2": "DJ"
+    },
+    {
+      "code": "ML",
+      "status": "active",
+      "kind": "organization",
+      "country": "Diego Garcia",
+      "iso2": null
+    },
+    {
+      "code": "MN",
+      "status": "active",
+      "kind": "state",
+      "country": "Comoros",
+      "iso2": "KM"
+    },
+    {
+      "code": "MP",
+      "status": "active",
+      "kind": "state",
+      "country": "Bahamas",
+      "iso2": "BS"
+    },
+    {
+      "code": "MQ",
+      "status": "active",
+      "kind": "state",
+      "country": "Monaco",
+      "iso2": "MC"
+    },
+    {
+      "code": "MW",
+      "status": "active",
+      "kind": "state",
+      "country": "Maldives",
+      "iso2": "MV"
+    },
+    {
+      "code": "NA",
+      "status": "active",
+      "kind": "state",
+      "country": "Oman",
+      "iso2": "OM"
+    },
+    {
+      "code": "NB",
+      "status": "active",
+      "kind": "state",
+      "country": "Papua New Guinea",
+      "iso2": "PG"
+    },
+    {
+      "code": "NC",
+      "status": "active",
+      "kind": "state",
+      "country": "Paraguay",
+      "iso2": "PY"
+    },
+    {
+      "code": "ND",
+      "status": "active",
+      "kind": "state",
+      "country": "Romania",
+      "iso2": "RO"
+    },
+    {
+      "code": "NQ",
+      "status": "active",
+      "kind": "state",
+      "country": "Angola",
+      "iso2": "AO"
+    },
+    {
+      "code": "PA",
+      "status": "active",
+      "kind": "state",
+      "country": "Austria",
+      "iso2": "AT"
+    },
+    {
+      "code": "PB",
+      "status": "active",
+      "kind": "state",
+      "country": "Barbados",
+      "iso2": "BB"
+    },
+    {
+      "code": "PC",
+      "status": "active",
+      "kind": "state",
+      "country": "Belize",
+      "iso2": "BZ"
+    },
+    {
+      "code": "PD",
+      "status": "active",
+      "kind": "state",
+      "country": "Bermuda",
+      "iso2": "BM"
+    },
+    {
+      "code": "PF",
+      "status": "active",
+      "kind": "state",
+      "country": "Bolivia",
+      "iso2": "BO"
+    },
+    {
+      "code": "PG",
+      "status": "active",
+      "kind": "state",
+      "country": "Belarus",
+      "iso2": "BY"
+    },
+    {
+      "code": "PH",
+      "status": "active",
+      "kind": "state",
+      "country": "Czechia",
+      "iso2": "CZ",
+      "note": "dcplates.com records this code as Czechia; pl8s.com records it as Czechoslovakia."
+    },
+    {
+      "code": "PI",
+      "status": "active",
+      "kind": "state",
+      "country": "Israel",
+      "iso2": "IL"
+    },
+    {
+      "code": "PK",
+      "status": "active",
+      "kind": "state",
+      "country": "Norway",
+      "iso2": "NO"
+    },
+    {
+      "code": "PL",
+      "status": "active",
+      "kind": "state",
+      "country": "Chile",
+      "iso2": "CL"
+    },
+    {
+      "code": "PM",
+      "status": "active",
+      "kind": "state",
+      "country": "Brunei",
+      "iso2": "BN"
+    },
+    {
+      "code": "PR",
+      "status": "active",
+      "kind": "state",
+      "country": "Argentina",
+      "iso2": "AR"
+    },
+    {
+      "code": "PS",
+      "status": "active",
+      "kind": "state",
+      "country": "Zimbabwe",
+      "iso2": "RH"
+    },
+    {
+      "code": "PV",
+      "status": "active",
+      "kind": "state",
+      "country": "Republic of the Congo",
+      "iso2": "CG",
+      "note": "dcplates.com records this code as Republic of the Congo; pl8s.com records it as Zaire."
+    },
+    {
+      "code": "QA",
+      "status": "active",
+      "kind": "state",
+      "country": "Yemen",
+      "iso2": "YD"
+    },
+    {
+      "code": "QD",
+      "status": "active",
+      "kind": "state",
+      "country": "Burkina Faso",
+      "iso2": "BF"
+    },
+    {
+      "code": "QL",
+      "status": "active",
+      "kind": "state",
+      "country": "St. Kitts and Nevis",
+      "iso2": "KN"
+    },
+    {
+      "code": "QM",
+      "status": "active",
+      "kind": "state",
+      "country": "Bulgaria",
+      "iso2": "BG"
+    },
+    {
+      "code": "QN",
+      "status": "active",
+      "kind": "state",
+      "country": "Laos",
+      "iso2": "LA"
+    },
+    {
+      "code": "QP",
+      "status": "active",
+      "kind": "state",
+      "country": "Latvia",
+      "iso2": "LV"
+    },
+    {
+      "code": "QQ",
+      "status": "active",
+      "kind": "state",
+      "country": "Lesotho",
+      "iso2": "LS"
+    },
+    {
+      "code": "QR",
+      "status": "active",
+      "kind": "state",
+      "country": "Malawi",
+      "iso2": "MW"
+    },
+    {
+      "code": "QS",
+      "status": "active",
+      "kind": "state",
+      "country": "Mozambique",
+      "iso2": "MZ"
+    },
+    {
+      "code": "QT",
+      "status": "active",
+      "kind": "state",
+      "country": "New Zealand",
+      "iso2": "NZ"
+    },
+    {
+      "code": "QU",
+      "status": "active",
+      "kind": "state",
+      "country": "Nicaragua",
+      "iso2": "NI"
+    },
+    {
+      "code": "QV",
+      "status": "active",
+      "kind": "state",
+      "country": "Niger",
+      "iso2": "NE"
+    },
+    {
+      "code": "QW",
+      "status": "active",
+      "kind": "state",
+      "country": "Poland",
+      "iso2": "PL"
+    },
+    {
+      "code": "QX",
+      "status": "active",
+      "kind": "state",
+      "country": "Pakistan",
+      "iso2": "PK"
+    },
+    {
+      "code": "QY",
+      "status": "discontinued",
+      "kind": "state",
+      "country": "South Yemen",
       "iso2": null,
-      "note": "Listed as unconfirmed in MIK-3; assignee not recorded in the issue."
+      "note": "dcplates.com records this code as South Yemen; pl8s.com records it as Yemen."
+    },
+    {
+      "code": "QZ",
+      "status": "active",
+      "kind": "state",
+      "country": "Indonesia",
+      "iso2": "ID"
+    },
+    {
+      "code": "RB",
+      "status": "active",
+      "kind": "state",
+      "country": "Rwanda",
+      "iso2": "RW"
+    },
+    {
+      "code": "RC",
+      "status": "active",
+      "kind": "state",
+      "country": "St. Vincent and the Grenadines",
+      "iso2": "VC"
+    },
+    {
+      "code": "RD",
+      "status": "active",
+      "kind": "state",
+      "country": "Senegal",
+      "iso2": "SN"
+    },
+    {
+      "code": "RL",
+      "status": "active",
+      "kind": "state",
+      "country": "Uruguay",
+      "iso2": "UY"
     },
     {
       "code": "SF",
       "status": "unconfirmed",
       "kind": "state",
-      "country": null,
+      "country": "Czechia",
+      "iso2": "CZ",
+      "note": "Recorded by pl8s.com only; dcplates.com does not list this code."
+    },
+    {
+      "code": "SG",
+      "status": "active",
+      "kind": "state",
+      "country": "Israel",
+      "iso2": "IL"
+    },
+    {
+      "code": "ST",
+      "status": "active",
+      "kind": "state",
+      "country": "Dominica",
+      "iso2": "DM"
+    },
+    {
+      "code": "SX",
+      "status": "discontinued",
+      "kind": "state",
+      "country": "U.S.S.R.",
       "iso2": null,
-      "note": "Listed as unconfirmed in MIK-3; assignee not recorded in the issue."
+      "note": "dcplates.com records this code as U.S.S.R.; pl8s.com records it as Belgian Congo."
     },
     {
-      "code": "YM",
-      "status": "ambiguous",
+      "code": "TC",
+      "status": "active",
       "kind": "state",
-      "candidates": [
-        { "country": "Hong Kong", "iso2": "HK" },
-        { "country": "Moldova", "iso2": "MD" }
-      ]
+      "country": "Mali",
+      "iso2": "ML"
     },
     {
-      "code": "CG",
-      "status": "ambiguous",
+      "code": "TF",
+      "status": "active",
       "kind": "state",
-      "candidates": [],
-      "note": "Listed as ambiguous in MIK-3, but the competing assignees are not named in the issue. Fill in candidates from the reconciled table."
+      "country": "Algeria",
+      "iso2": "DZ"
+    },
+    {
+      "code": "TG",
+      "status": "active",
+      "kind": "state",
+      "country": "Canada",
+      "iso2": "CA"
+    },
+    {
+      "code": "TH",
+      "status": "active",
+      "kind": "state",
+      "country": "Egypt",
+      "iso2": "EG"
+    },
+    {
+      "code": "TJ",
+      "status": "discontinued",
+      "kind": "state",
+      "country": "East Germany",
+      "iso2": null
+    },
+    {
+      "code": "TK",
+      "status": "discontinued",
+      "kind": "state",
+      "country": "Netherlands Antilles",
+      "iso2": null,
+      "note": "The Netherlands Antilles was dissolved in 2010."
+    },
+    {
+      "code": "TL",
+      "status": "active",
+      "kind": "state",
+      "country": "El Salvador",
+      "iso2": "SV"
+    },
+    {
+      "code": "TM",
+      "status": "active",
+      "kind": "state",
+      "country": "Iceland",
+      "iso2": "IS"
+    },
+    {
+      "code": "TN",
+      "status": "active",
+      "kind": "state",
+      "country": "Nepal",
+      "iso2": "NP"
+    },
+    {
+      "code": "TP",
+      "status": "active",
+      "kind": "state",
+      "country": "Mauritania",
+      "iso2": "MR"
+    },
+    {
+      "code": "TQ",
+      "status": "active",
+      "kind": "state",
+      "country": "Mali",
+      "iso2": "ML"
+    },
+    {
+      "code": "TR",
+      "status": "active",
+      "kind": "state",
+      "country": "Italy",
+      "iso2": "IT"
+    },
+    {
+      "code": "TS",
+      "status": "discontinued",
+      "kind": "state",
+      "country": "Iraq",
+      "iso2": "IQ",
+      "note": "dcplates.com records this code as Iraq; pl8s.com records it as Rhodesia."
+    },
+    {
+      "code": "TT",
+      "status": "active",
+      "kind": "state",
+      "country": "Guyana",
+      "iso2": "GY"
+    },
+    {
+      "code": "TU",
+      "status": "active",
+      "kind": "state",
+      "country": "Guinea",
+      "iso2": "GN"
+    },
+    {
+      "code": "TV",
+      "status": "active",
+      "kind": "state",
+      "country": "Ghana",
+      "iso2": "GH"
+    },
+    {
+      "code": "TW",
+      "status": "active",
+      "kind": "state",
+      "country": "Gambia",
+      "iso2": "GM"
+    },
+    {
+      "code": "TX",
+      "status": "active",
+      "kind": "state",
+      "country": "Finland",
+      "iso2": "FI"
+    },
+    {
+      "code": "TY",
+      "status": "active",
+      "kind": "state",
+      "country": "Grenada",
+      "iso2": "GD"
+    },
+    {
+      "code": "TZ",
+      "status": "active",
+      "kind": "state",
+      "country": "Peru",
+      "iso2": "PE"
+    },
+    {
+      "code": "UA",
+      "status": "active",
+      "kind": "state",
+      "country": "Bahrain",
+      "iso2": "BH"
+    },
+    {
+      "code": "UF",
+      "status": "active",
+      "kind": "state",
+      "country": "Estonia",
+      "iso2": "EE"
+    },
+    {
+      "code": "UH",
+      "status": "active",
+      "kind": "state",
+      "country": "Spain",
+      "iso2": "ES"
+    },
+    {
+      "code": "UX",
+      "status": "active",
+      "kind": "state",
+      "country": "Trinidad & Tobago",
+      "iso2": "TT"
+    },
+    {
+      "code": "VF",
+      "status": "active",
+      "kind": "state",
+      "country": "Thailand",
+      "iso2": "TH"
+    },
+    {
+      "code": "VG",
+      "status": "active",
+      "kind": "state",
+      "country": "Tanzania",
+      "iso2": "TZ"
+    },
+    {
+      "code": "VH",
+      "status": "active",
+      "kind": "state",
+      "country": "Switzerland",
+      "iso2": "CH"
+    },
+    {
+      "code": "VJ",
+      "status": "active",
+      "kind": "state",
+      "country": "Brazil",
+      "iso2": "BR"
+    },
+    {
+      "code": "VK",
+      "status": "active",
+      "kind": "state",
+      "country": "Singapore",
+      "iso2": "SG"
+    },
+    {
+      "code": "VL",
+      "status": "active",
+      "kind": "state",
+      "country": "Eswatini",
+      "iso2": "SZ"
+    },
+    {
+      "code": "VM",
+      "status": "active",
+      "kind": "state",
+      "country": "Nauru",
+      "iso2": "NR"
+    },
+    {
+      "code": "WB",
+      "status": "active",
+      "kind": "state",
+      "country": "United Arab Emirates",
+      "iso2": "AE"
+    },
+    {
+      "code": "WD",
+      "status": "active",
+      "kind": "state",
+      "country": "South Korea",
+      "iso2": "KR"
+    },
+    {
+      "code": "WM",
+      "status": "active",
+      "kind": "state",
+      "country": "Samoa",
+      "iso2": "WS"
+    },
+    {
+      "code": "WZ",
+      "status": "active",
+      "kind": "state",
+      "country": "United Kingdom",
+      "iso2": "GB"
+    },
+    {
+      "code": "XF",
+      "status": "active",
+      "kind": "state",
+      "country": "Türkiye",
+      "iso2": "TR"
     },
     {
       "code": "XY",
@@ -285,11 +1448,90 @@
       "iso2": null
     },
     {
+      "code": "XZ",
+      "status": "active",
+      "kind": "state",
+      "country": "Australia",
+      "iso2": "AU"
+    },
+    {
       "code": "YA",
       "status": "unknown",
       "kind": "state",
       "country": null,
       "iso2": null
+    },
+    {
+      "code": "YG",
+      "status": "active",
+      "kind": "state",
+      "country": "Georgia",
+      "iso2": "GE"
+    },
+    {
+      "code": "YJ",
+      "status": "active",
+      "kind": "state",
+      "country": "Tajikistan",
+      "iso2": "TJ"
+    },
+    {
+      "code": "YK",
+      "status": "active",
+      "kind": "state",
+      "country": "Kazakhstan",
+      "iso2": "KZ"
+    },
+    {
+      "code": "YM",
+      "status": "ambiguous",
+      "kind": "state",
+      "note": "Recorded for both places by dcplates; pick the one you saw.",
+      "candidates": [
+        {
+          "country": "Hong Kong",
+          "iso2": "HK"
+        },
+        {
+          "country": "Moldova",
+          "iso2": "MD"
+        }
+      ]
+    },
+    {
+      "code": "YR",
+      "status": "active",
+      "kind": "state",
+      "country": "Russia",
+      "iso2": "RU"
+    },
+    {
+      "code": "YT",
+      "status": "active",
+      "kind": "state",
+      "country": "Turkmenistan",
+      "iso2": "TM"
+    },
+    {
+      "code": "YU",
+      "status": "active",
+      "kind": "state",
+      "country": "Uzbekistan",
+      "iso2": "UZ"
+    },
+    {
+      "code": "YY",
+      "status": "active",
+      "kind": "state",
+      "country": "Kyrgyzstan",
+      "iso2": "KG"
+    },
+    {
+      "code": "YZ",
+      "status": "active",
+      "kind": "state",
+      "country": "Azerbaijan",
+      "iso2": "AZ"
     }
   ]
 }

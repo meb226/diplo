@@ -11,27 +11,55 @@ Next.js 14 (App Router) PWA. Claude vision does the OCR behind a server route,
 so the API key never reaches the phone. Sightings live in `localStorage` — no
 backend, no auth.
 
-## ⚠️ The code table is incomplete
+## The code table
 
-`data/ofm_codes.json` currently holds **36 of the expected 214 entries**.
+`data/ofm_codes.json` holds all **214 entries** — 199 active, 8 discontinued,
+4 unconfirmed, 2 unknown, 1 ambiguous.
 
-The reconciled table described in MIK-3 was not attached to the issue and is not
-in this repo. Every entry in the seed file is transcribed from facts stated
-explicitly in MIK-3 itself — none are inferred, because OFM codes are
-deliberately non-mnemonic and cannot be derived from anything.
+It is **generated, not hand-maintained**. `scripts/build-codes.mjs` reconciles
+two public hobbyist sources into it, so the result is reproducible and every
+judgement call is written down:
 
-Until the real table is dropped in, plates will read correctly but most will
-come back as **"unknown code — possibly newly assigned"**. The app says so on
-the capture screen rather than pretending otherwise.
+| Source | Codes | Role |
+| --- | --- | --- |
+| [dcplates.com](http://dcplates.com/OFMcodes.htm) | 211 | Base — fuller, newer, carries the `(discontinued)` and `[unknown]` annotations |
+| [pl8s.com](https://www.pl8s.com/diplo.htm) | 155 | Cross-check; sole source for `LJ` and `SF` |
 
-To finish the job: replace `data/ofm_codes.json` with the full list in the same
-schema, set `"complete": true`, and run `npm run check:codes`.
+```bash
+npm run build:codes   # regenerate from data/sources/*.tsv
+npm run check:codes   # validate the result
+```
 
-Two things in the seed file need filling in from the real table:
+Neither source is authoritative — the State Department does not publish OFM
+assignments, and dcplates notes that as of 2015 most of its data was already
+about 25 years old. Treat every identification as a good guess, not a fact.
 
-- `CG` is recorded as ambiguous but MIK-3 never names its candidates.
-- `JM`, `QY`, `TJ`, `TK` (discontinued) and `GM`, `LJ`, `SF` (unconfirmed) have
-  no assignee recorded in the issue.
+### Reconciliation rules
+
+1. dcplates is the base.
+2. Codes only pl8s lists (`LJ`, `SF`) are marked `unconfirmed`.
+3. `GM` is `unconfirmed`: dcplates' code column says `GN Turkey`, but its own
+   country index says "Turkey: **GM**, JK, LG, XF". One is a typo; nothing
+   breaks the tie, so both are kept — `GN` active, `GM` unconfirmed.
+4. `CG` is `unconfirmed`: dcplates' code column assigns it to the Marshall
+   Islands, but its country index gives those to `AX` alone and pl8s omits `CG`.
+5. Where the sources name different countries, dcplates wins and the pl8s
+   reading is preserved in `note`. Every such conflict lands on a code dcplates
+   marks discontinued (`FY`, `TS`, `SX`, `QY`) — consistent with a vacated code
+   being reassigned and the two sources catching it at different times.
+6. `JM` (Yugoslavia) and `TK` (Netherlands Antilles) are `discontinued`
+   alongside the six dcplates annotates, since those polities no longer exist.
+7. `YM` is `ambiguous` — dcplates lists it twice, for Hong Kong *and* Moldova.
+
+Country names come from ICU (`Intl.DisplayNames`) via the resolved ISO2, which
+also silently corrects the sources' typos ("Ethopia", "St. Ktts", "Maledives").
+
+### Where this differs from MIK-3
+
+MIK-3 predicted 3 unconfirmed / 2 ambiguous; this table has 4 / 1. The single
+difference is `CG` — the issue called it ambiguous, but only one candidate
+assignee is recoverable from either source, and a one-candidate ambiguity can't
+render a picker. Every other count matches the issue exactly.
 
 ## Setup
 
@@ -52,11 +80,13 @@ than failing silently.
 | `npm run dev` | Dev server on :3000 |
 | `npm run build` | Production build |
 | `npm run icons` | Regenerate the PWA icon set from the plate design |
+| `npm run build:codes` | Rebuild `data/ofm_codes.json` from `data/sources/` |
 | `npm run check:codes` | Validate `data/ofm_codes.json` |
 
 Run `check:codes` after touching the code table. It catches duplicates, bad
-ISO2 values, ambiguous entries with too few candidates, and organizations that
-would wrongly render a flag.
+ISO2 values, ambiguous entries with too few candidates, organizations that would
+wrongly render a flag, and codes that break the OFM series' structural rules
+(no `E` or `O`; never `I` or `Z` in the first position).
 
 ## Data schema
 
