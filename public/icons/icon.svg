@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#12233f"/>
+  <rect x="30.72" y="81.92" width="450.56" height="348.15999999999997" rx="27.0336" fill="#12233f" stroke="#f2f0e9" stroke-width="4.096"/>
+  <rect x="55.5008" y="106.7008" width="400.9984" height="298.59839999999997" rx="18.92352" fill="#f2f0e9"/>
+  <rect x="367.06303999999994" y="139.546624" width="15.769600000000002" height="232.90675199999998" rx="3.9424000000000006" fill="#b3242c"/><rect x="393.87136" y="139.546624" width="15.769600000000002" height="232.90675199999998" rx="3.9424000000000006" fill="#b3242c"/><rect x="420.67967999999996" y="139.546624" width="15.769600000000002" height="232.90675199999998" rx="3.9424000000000006" fill="#b3242c"/>
+  <text x="213.28691199999997" y="256"
+        font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
+        font-size="102.86631384615383" font-weight="700" letter-spacing="4.114652553846153"
+        fill="#12233f" text-anchor="middle" dominant-baseline="central">DPL 1</text>
+</svg>
