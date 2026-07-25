@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 2,
+  "complete": false,
+  "expectedEntries": 214,
+  "sourceNote": "PARTIAL SEED. The reconciled 214-entry table described in MIK-3 was not attached to the issue and is not in the repo. Every entry below is transcribed from facts stated explicitly in MIK-3 itself — no codes have been inferred or invented, because OFM codes are deliberately non-mnemonic and cannot be derived. Replace this file wholesale with the real reconciled table (same schema) when it is located.",
+  "caveats": [
+    "OFM codes are compiled from observation; not authoritative.",
+    "Primary source (dcplates.com) admits the data is largely ~25 years old as of 2015.",
+    "Codes get reassigned silently (USSR SX->FC 1986, Iraq TS->BZ 1986, South Africa FY->BL 1986).",
+    "Known countries with no recorded code: Kiribati, Liechtenstein, San Marino, Tuvalu."
+  ],
+  "codes": [
+    {
+      "code": "AV",
+      "status": "active",
+      "kind": "state",
+      "country": "Israel",
+      "iso2": "IL",
+      "note": "One of six active codes recorded for Israel (AV/DI/FI/LH/PI/SG)."
+    },
+    {
+      "code": "DI",
+      "status": "active",
+      "kind": "state",
+      "country": "Israel",
+      "iso2": "IL",
+      "note": "One of six active codes recorded for Israel (AV/DI/FI/LH/PI/SG)."
+    },
+    {
+      "code": "FI",
+      "status": "active",
+      "kind": "state",
+      "country": "Israel",
+      "iso2": "IL",
+      "note": "One of six active codes recorded for Israel (AV/DI/FI/LH/PI/SG)."
+    },
+    {
+      "code": "LH",
+      "status": "active",
+      "kind": "state",
+      "country": "Israel",
+      "iso2": "IL",
+      "note": "One of six active codes recorded for Israel (AV/DI/FI/LH/PI/SG)."
+    },
+    {
+      "code": "PI",
+      "status": "active",
+      "kind": "state",
+      "country": "Israel",
+      "iso2": "IL",
+      "note": "One of six active codes recorded for Israel (AV/DI/FI/LH/PI/SG)."
+    },
+    {
+      "code": "SG",
+      "status": "active",
+      "kind": "state",
+      "country": "Israel",
+      "iso2": "IL",
+      "note": "One of six active codes recorded for Israel (AV/DI/FI/LH/PI/SG)."
+    },
+    {
+      "code": "GN",
+      "status": "active",
+      "kind": "state",
+      "country": "Turkey",
+      "iso2": "TR",
+      "note": "One of four active codes recorded for Turkey (GN/JK/LG/XF)."
+    },
+    {
+      "code": "JK",
+      "status": "active",
+      "kind": "state",
+      "country": "Turkey",
+      "iso2": "TR",
+      "note": "One of four active codes recorded for Turkey (GN/JK/LG/XF)."
+    },
+    {
+      "code": "LG",
+      "status": "active",
+      "kind": "state",
+      "country": "Turkey",
+      "iso2": "TR",
+      "note": "One of four active codes recorded for Turkey (GN/JK/LG/XF)."
+    },
+    {
+      "code": "XF",
+      "status": "active",
+      "kind": "state",
+      "country": "Turkey",
+      "iso2": "TR",
+      "note": "One of four active codes recorded for Turkey (GN/JK/LG/XF)."
+    },
+    {
+      "code": "TC",
+      "status": "active",
+      "kind": "state",
+      "country": "Mali",
+      "iso2": "ML",
+      "note": "One of two active codes recorded for Mali (TC/TQ)."
+    },
+    {
+      "code": "TQ",
+      "status": "active",
+      "kind": "state",
+      "country": "Mali",
+      "iso2": "ML",
+      "note": "One of two active codes recorded for Mali (TC/TQ)."
+    },
+    {
+      "code": "KB",
+      "status": "active",
+      "kind": "state",
+      "country": "Monaco",
+      "iso2": "MC",
+      "note": "One of two active codes recorded for Monaco (KB/MQ)."
+    },
+    {
+      "code": "MQ",
+      "status": "active",
+      "kind": "state",
+      "country": "Monaco",
+      "iso2": "MC",
+      "note": "One of two active codes recorded for Monaco (KB/MQ)."
+    },
+    {
+      "code": "BZ",
+      "status": "active",
+      "kind": "state",
+      "country": "Iraq",
+      "iso2": "IQ",
+      "note": "Reassigned from TS in 1986."
+    },
+    {
+      "code": "BL",
+      "status": "active",
+      "kind": "state",
+      "country": "South Africa",
+      "iso2": "ZA",
+      "note": "Reassigned from FY in 1986."
+    },
+    {
+      "code": "AW",
+      "status": "active",
+      "kind": "organization",
+      "country": "African Union",
+      "iso2": null
+    },
+    {
+      "code": "BW",
+      "status": "active",
+      "kind": "organization",
+      "country": "World Bank",
+      "iso2": null
+    },
+    {
+      "code": "CN",
+      "status": "active",
+      "kind": "organization",
+      "country": "International organization staff",
+      "iso2": null
+    },
+    {
+      "code": "DH",
+      "status": "active",
+      "kind": "organization",
+      "country": "French Caribbean",
+      "iso2": null
+    },
+    {
+      "code": "MF",
+      "status": "active",
+      "kind": "organization",
+      "country": "International Monetary Fund",
+      "iso2": null
+    },
+    {
+      "code": "SX",
+      "status": "discontinued",
+      "kind": "state",
+      "country": "Soviet Union",
+      "iso2": null,
+      "note": "Reassigned to FC in 1986."
+    },
+    {
+      "code": "FC",
+      "status": "discontinued",
+      "kind": "state",
+      "country": "Soviet Union",
+      "iso2": null,
+      "note": "Took over from SX in 1986; discontinued with the dissolution of the USSR."
+    },
+    {
+      "code": "TS",
+      "status": "discontinued",
+      "kind": "state",
+      "country": "Iraq",
+      "iso2": "IQ",
+      "note": "Reassigned to BZ in 1986."
+    },
+    {
+      "code": "FY",
+      "status": "discontinued",
+      "kind": "state",
+      "country": "South Africa",
+      "iso2": "ZA",
+      "note": "Reassigned to BL in 1986."
+    },
+    {
+      "code": "JM",
+      "status": "discontinued",
+      "kind": "state",
+      "country": null,
+      "iso2": null,
+      "note": "Listed as discontinued in MIK-3; former assignee not recorded in the issue."
+    },
+    {
+      "code": "QY",
+      "status": "discontinued",
+      "kind": "state",
+      "country": null,
+      "iso2": null,
+      "note": "Listed as discontinued in MIK-3; former assignee not recorded in the issue."
+    },
+    {
+      "code": "TJ",
+      "status": "discontinued",
+      "kind": "state",
+      "country": null,
+      "iso2": null,
+      "note": "Listed as discontinued in MIK-3; former assignee not recorded in the issue."
+    },
+    {
+      "code": "TK",
+      "status": "discontinued",
+      "kind": "state",
+      "country": null,
+      "iso2": null,
+      "note": "Listed as discontinued in MIK-3; former assignee not recorded in the issue."
+    },
+    {
+      "code": "GM",
+      "status": "unconfirmed",
+      "kind": "state",
+      "country": null,
+      "iso2": null,
+      "note": "Listed as unconfirmed in MIK-3; assignee not recorded in the issue."
+    },
+    {
+      "code": "LJ",
+      "status": "unconfirmed",
+      "kind": "state",
+      "country": null,
+      "iso2": null,
+      "note": "Listed as unconfirmed in MIK-3; assignee not recorded in the issue."
+    },
+    {
+      "code": "SF",
+      "status": "unconfirmed",
+      "kind": "state",
+      "country": null,
+      "iso2": null,
+      "note": "Listed as unconfirmed in MIK-3; assignee not recorded in the issue."
+    },
+    {
+      "code": "YM",
+      "status": "ambiguous",
+      "kind": "state",
+      "candidates": [
+        { "country": "Hong Kong", "iso2": "HK" },
+        { "country": "Moldova", "iso2": "MD" }
+      ]
+    },
+    {
+      "code": "CG",
+      "status": "ambiguous",
+      "kind": "state",
+      "candidates": [],
+      "note": "Listed as ambiguous in MIK-3, but the competing assignees are not named in the issue. Fill in candidates from the reconciled table."
+    },
+    {
+      "code": "XY",
+      "status": "unknown",
+      "kind": "state",
+      "country": null,
+      "iso2": null
+    },
+    {
+      "code": "YA",
+      "status": "unknown",
+      "kind": "state",
+      "country": null,
+      "iso2": null
+    }
+  ]
+}
