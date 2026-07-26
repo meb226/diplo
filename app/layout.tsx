@@ -20,7 +20,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#12233f",
+  // Matches the icon's background so the install splash and status bar are
+  // continuous with the home-screen icon.
+  themeColor: "#01113e",
   width: "device-width",
   initialScale: 1,
   // Stops iOS zooming the page when the camera input is tapped.
