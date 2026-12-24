@@ -1,12 +1,7 @@
-import { createHash, timingSafeEqual } from "node:crypto";
-
 /**
- * Protection for the one route that spends money. The site and repo are both
- * public, so without this anyone could run up the Anthropic bill.
- *
- * The passcode is the real gate. The rate limit is a best-effort brake on
- * passcode guessing and runaway clients: it lives in memory, so each serverless
- * instance counts separately and a cold start forgets everything.
+ * A best-effort brake on runaway clients; sign-in (lib/auth.ts) is the real
+ * gate. It lives in memory, so each serverless instance counts separately and a
+ * cold start forgets everything.
  */
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS = 10;
@@ -32,14 +27,4 @@ export function rateLimited(request: Request): number | null {
   }
   entry.count += 1;
   return entry.count > MAX_REQUESTS ? Math.ceil((entry.resetAt - now) / 1000) : null;
-}
-
-/**
- * The client percent-encodes the passcode because header values can't carry
- * arbitrary characters, so the comparison is made on the encoded form.
- */
-export function passcodeMatches(request: Request, expected: string): boolean {
-  const given = request.headers.get("x-diplo-passcode") ?? "";
-  const digest = (value: string) => createHash("sha256").update(value).digest();
-  return timingSafeEqual(digest(given), digest(encodeURIComponent(expected)));
 }

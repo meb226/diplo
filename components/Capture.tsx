@@ -1,13 +1,14 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { signOut } from "next-auth/react";
+import { useEffect, useRef, useState } from "react";
 
 import { CodeForm } from "@/components/CodeForm";
 import { CountryMark } from "@/components/CountryMark";
-import { PasscodeForm } from "@/components/PasscodeForm";
+import { SignIn } from "@/components/SignIn";
 import { StatusBadge } from "@/components/StatusBadge";
+import type { Access } from "@/lib/auth";
 import { describePrefix, lookup, type Candidate, type Lookup } from "@/lib/ofm";
-import { loadPasscode, savePasscode } from "@/lib/passcode";
 import { resizeForUpload } from "@/lib/resizeImage";
 import { addSighting } from "@/lib/sightings";
 
@@ -25,7 +26,6 @@ type Phase =
   | { kind: "idle" }
   | { kind: "working"; label: string }
   | { kind: "error"; message: string }
-  | { kind: "locked"; photo: File; rejected: boolean }
   | { kind: "result"; reading: Reading; lookup: Lookup | null };
 
 export function Capture() {
@@ -33,7 +33,17 @@ export function Capture() {
   const [chosen, setChosen] = useState<Candidate | null>(null);
   const [saved, setSaved] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [access, setAccess] = useState<Access | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    // If the check itself fails (offline, say) keep showing the camera button:
+    // the server enforces access anyway, and will say what's wrong.
+    fetch("/api/access")
+      .then((response) => (response.ok ? response.json() : null))
+      .then(setAccess)
+      .catch(() => {});
+  }, []);
 
   function reset() {
     setPhase({ kind: "idle" });
@@ -49,23 +59,16 @@ export function Capture() {
     setEditing(false);
     setPhase({ kind: "working", label: "Preparing photo…" });
 
-    await identify(await resizeForUpload(file));
-  }
+    const photo = await resizeForUpload(file);
 
-  async function identify(photo: File) {
     setPhase({ kind: "working", label: "Reading the plate…" });
 
     const body = new FormData();
     body.append("image", photo);
-    const passcode = loadPasscode();
 
     let response: Response;
     try {
-      response = await fetch("/api/identify", {
-        method: "POST",
-        body,
-        headers: { "x-diplo-passcode": encodeURIComponent(passcode) },
-      });
+      response = await fetch("/api/identify", { method: "POST", body });
     } catch {
       setPhase({
         kind: "error",
@@ -82,8 +85,12 @@ export function Capture() {
       return;
     }
 
-    if (payload?.error === "passcode_required") {
-      setPhase({ kind: "locked", photo, rejected: passcode !== "" });
+    if (payload?.error === "sign_in_required") {
+      setAccess({ status: "signed_out" });
+      setPhase({
+        kind: "error",
+        message: "Your sign-in has expired. Sign in, then take the photo again.",
+      });
       return;
     }
 
@@ -162,24 +169,28 @@ export function Capture() {
         </p>
       </header>
 
-      <label
-        className={`tap-target w-full cursor-pointer bg-sky-500 text-lg text-white
-          hover:bg-sky-400 active:bg-sky-600 ${working ? "pointer-events-none opacity-60" : ""}`}
-      >
-        {working ? phase.label : "Spot a Plate"}
-        <input
-          ref={inputRef}
-          type="file"
-          accept="image/*"
-          capture="environment"
-          className="sr-only"
-          disabled={working}
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (file) void handleFile(file);
-          }}
-        />
-      </label>
+      {access?.status === "signed_out" ? (
+        <SignIn />
+      ) : (
+        <label
+          className={`tap-target w-full cursor-pointer bg-sky-500 text-lg text-white
+            hover:bg-sky-400 active:bg-sky-600 ${working ? "pointer-events-none opacity-60" : ""}`}
+        >
+          {working ? phase.label : "Spot a Plate"}
+          <input
+            ref={inputRef}
+            type="file"
+            accept="image/*"
+            capture="environment"
+            className="sr-only"
+            disabled={working}
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              if (file) void handleFile(file);
+            }}
+          />
+        </label>
+      )}
 
       {editing && (
         <CodeForm
@@ -187,17 +198,6 @@ export function Capture() {
           initialCode={phase.kind === "result" ? (phase.reading.code ?? "") : ""}
           onSubmit={enterCode}
           onCancel={() => setEditing(false)}
-        />
-      )}
-
-      {phase.kind === "locked" && (
-        <PasscodeForm
-          rejected={phase.rejected}
-          onSubmit={(passcode) => {
-            savePasscode(passcode);
-            void identify(phase.photo);
-          }}
-          onCancel={reset}
         />
       )}
 
@@ -230,6 +230,19 @@ export function Capture() {
           saved={saved}
           onReset={reset}
         />
+      )}
+
+      {access?.status === "ok" && access.email && (
+        <p className="text-center text-xs text-neutral-500">
+          {access.email}
+          {" · "}
+          <button
+            onClick={() => void signOut({ callbackUrl: "/" })}
+            className="px-1 py-2 underline"
+          >
+            Sign out
+          </button>
+        </p>
       )}
     </div>
   );

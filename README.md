@@ -8,8 +8,8 @@ The 1st is the holder's status: `D` diplomat, `C` consular, `S` staff,
 `A` non-diplomatic staff.
 
 Next.js 14 (App Router) PWA. Claude vision does the OCR behind a server route,
-so the API key never reaches the phone. Sightings live in `localStorage` — no
-backend, no auth.
+so the API key never reaches the phone. Sightings live in `localStorage`, with no
+database. Reading a photo needs a Google sign-in.
 
 ## The code table
 
@@ -73,14 +73,28 @@ npm run dev
 Without it the capture screen returns a clear "not configured" message rather
 than failing silently.
 
-`DIPLO_PASSCODE` guards that same route, which is public and costs money per
-call. The app asks for it once per device, then sends it with each photo.
-**In production the route refuses every request until it is set**; in development
-it is optional. The route also allows 10 requests a minute per IP address, but
-that count is in memory and per server instance, so treat it as a brake rather
-than a guarantee, and set a spend limit in the Anthropic Console as the backstop.
+### Google sign-in
 
-Typing a code by hand needs neither variable: the lookup runs on the device.
+That route is public and costs money per call, so it requires a Google sign-in
+from an address in `DIPLO_ALLOWED_EMAILS`. **In production it refuses every
+request until all four sign-in variables are set** (see `.env.local.example`);
+in development, leaving them blank skips sign-in.
+
+In the [Google Cloud console](https://console.cloud.google.com/apis/credentials),
+create an OAuth client of type "Web application" with these redirect URIs:
+
+- `https://diplo-theta.vercel.app/api/auth/callback/google`
+- `http://localhost:3000/api/auth/callback/google` (only to test it locally)
+
+A session is a signed cookie lasting 90 days from sign-in, so there is still no
+database. Removing an address from the list locks it out as soon as the change is
+deployed.
+
+The route also allows 10 requests a minute per IP address, but that count is in
+memory and per server instance, so treat it as a brake rather than a guarantee,
+and set a spend limit in the Anthropic Console as the backstop.
+
+Typing a code by hand and the Sightings tab need no sign-in.
 
 ## Scripts
 
