@@ -73,6 +73,15 @@ npm run dev
 Without it the capture screen returns a clear "not configured" message rather
 than failing silently.
 
+`DIPLO_PASSCODE` guards that same route, which is public and costs money per
+call. The app asks for it once per device, then sends it with each photo.
+**In production the route refuses every request until it is set**; in development
+it is optional. The route also allows 10 requests a minute per IP address, but
+that count is in memory and per server instance, so treat it as a brake rather
+than a guarantee, and set a spend limit in the Anthropic Console as the backstop.
+
+Typing a code by hand needs neither variable: the lookup runs on the device.
+
 ## Scripts
 
 | Command | What it does |

@@ -2,9 +2,12 @@
 
 import { useRef, useState } from "react";
 
+import { CodeForm } from "@/components/CodeForm";
 import { CountryMark } from "@/components/CountryMark";
+import { PasscodeForm } from "@/components/PasscodeForm";
 import { StatusBadge } from "@/components/StatusBadge";
 import { describePrefix, lookup, type Candidate, type Lookup } from "@/lib/ofm";
+import { loadPasscode, savePasscode } from "@/lib/passcode";
 import { resizeForUpload } from "@/lib/resizeImage";
 import { addSighting } from "@/lib/sightings";
 
@@ -14,42 +17,55 @@ type Reading = {
   prefix: string | null;
   fullReading: string;
   confidence: number;
+  /** The user typed the code, so the model's confidence no longer applies. */
+  enteredByUser: boolean;
 };
 
 type Phase =
   | { kind: "idle" }
   | { kind: "working"; label: string }
   | { kind: "error"; message: string }
+  | { kind: "locked"; photo: File; rejected: boolean }
   | { kind: "result"; reading: Reading; lookup: Lookup | null };
 
 export function Capture() {
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const [chosen, setChosen] = useState<Candidate | null>(null);
   const [saved, setSaved] = useState(false);
+  const [editing, setEditing] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   function reset() {
     setPhase({ kind: "idle" });
     setChosen(null);
     setSaved(false);
+    setEditing(false);
     if (inputRef.current) inputRef.current.value = "";
   }
 
   async function handleFile(file: File) {
     setChosen(null);
     setSaved(false);
+    setEditing(false);
     setPhase({ kind: "working", label: "Preparing photo…" });
 
-    const prepared = await resizeForUpload(file);
+    await identify(await resizeForUpload(file));
+  }
 
+  async function identify(photo: File) {
     setPhase({ kind: "working", label: "Reading the plate…" });
 
     const body = new FormData();
-    body.append("image", prepared);
+    body.append("image", photo);
+    const passcode = loadPasscode();
 
     let response: Response;
     try {
-      response = await fetch("/api/identify", { method: "POST", body });
+      response = await fetch("/api/identify", {
+        method: "POST",
+        body,
+        headers: { "x-diplo-passcode": encodeURIComponent(passcode) },
+      });
     } catch {
       setPhase({
         kind: "error",
@@ -63,6 +79,11 @@ export function Capture() {
       payload = await response.json();
     } catch {
       setPhase({ kind: "error", message: "The server sent back something unreadable." });
+      return;
+    }
+
+    if (payload?.error === "passcode_required") {
+      setPhase({ kind: "locked", photo, rejected: passcode !== "" });
       return;
     }
 
@@ -80,12 +101,35 @@ export function Capture() {
       prefix: payload.prefix ?? null,
       fullReading: payload.fullReading ?? "",
       confidence: typeof payload.confidence === "number" ? payload.confidence : 0,
+      enteredByUser: false,
     };
 
     setPhase({
       kind: "result",
       reading,
       lookup: reading.code ? lookup(reading.code) : null,
+    });
+  }
+
+  function enterCode(prefix: string | null, code: string) {
+    const previous = phase.kind === "result" ? phase.reading : null;
+    setEditing(false);
+    // Submitting the camera's own reading unchanged isn't a correction.
+    if (previous?.code === code && previous.prefix === prefix) return;
+
+    setChosen(null);
+    setSaved(false);
+    setPhase({
+      kind: "result",
+      reading: {
+        plateVisible: true,
+        code,
+        prefix,
+        fullReading: previous?.fullReading ?? "",
+        confidence: 0,
+        enteredByUser: true,
+      },
+      lookup: lookup(code),
     });
   }
 
@@ -102,6 +146,7 @@ export function Capture() {
       iso2: resolved?.iso2 ?? entry?.iso2 ?? null,
       status: entry?.status ?? "notInTable",
       resolvedByUser: resolved !== null,
+      enteredByUser: phase.reading.enteredByUser,
     });
     setSaved(true);
   }
@@ -136,7 +181,36 @@ export function Capture() {
         />
       </label>
 
-      {phase.kind === "error" && (
+      {editing && (
+        <CodeForm
+          initialPrefix={phase.kind === "result" ? phase.reading.prefix : null}
+          initialCode={phase.kind === "result" ? (phase.reading.code ?? "") : ""}
+          onSubmit={enterCode}
+          onCancel={() => setEditing(false)}
+        />
+      )}
+
+      {phase.kind === "locked" && (
+        <PasscodeForm
+          rejected={phase.rejected}
+          onSubmit={(passcode) => {
+            savePasscode(passcode);
+            void identify(phase.photo);
+          }}
+          onCancel={reset}
+        />
+      )}
+
+      {!editing && (phase.kind === "idle" || phase.kind === "error") && (
+        <button
+          onClick={() => setEditing(true)}
+          className="tap-target w-full text-sm text-neutral-300"
+        >
+          Type a code instead
+        </button>
+      )}
+
+      {!editing && phase.kind === "error" && (
         <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4">
           <p className="text-sm text-rose-200">{phase.message}</p>
           <button onClick={reset} className="tap-target mt-3 bg-neutral-800 text-sm">
@@ -145,12 +219,13 @@ export function Capture() {
         </div>
       )}
 
-      {phase.kind === "result" && (
+      {!editing && phase.kind === "result" && (
         <ResultCard
           reading={phase.reading}
           lookup={phase.lookup}
           chosen={chosen}
           onChoose={setChosen}
+          onEdit={() => setEditing(true)}
           onSave={save}
           saved={saved}
           onReset={reset}
@@ -165,6 +240,7 @@ function ResultCard({
   lookup: result,
   chosen,
   onChoose,
+  onEdit,
   onSave,
   saved,
   onReset,
@@ -173,6 +249,7 @@ function ResultCard({
   lookup: Lookup | null;
   chosen: Candidate | null;
   onChoose: (candidate: Candidate) => void;
+  onEdit: () => void;
   onSave: () => void;
   saved: boolean;
   onReset: () => void;
@@ -191,9 +268,14 @@ function ResultCard({
             Read: {reading.fullReading}
           </p>
         )}
-        <button onClick={onReset} className="tap-target mt-4 bg-neutral-800 text-sm">
-          Try another photo
-        </button>
+        <div className="mt-4 flex gap-3">
+          <button onClick={onEdit} className="tap-target flex-1 bg-sky-500 text-sm text-white">
+            Type the code
+          </button>
+          <button onClick={onReset} className="tap-target flex-1 bg-neutral-800 text-sm">
+            Try another photo
+          </button>
+        </div>
       </section>
     );
   }
@@ -261,10 +343,24 @@ function ResultCard({
         </p>
       )}
 
-      <p className="text-xs text-neutral-500">
-        Confidence {Math.round(reading.confidence * 100)}%
-        {reading.fullReading ? ` · read “${reading.fullReading}”` : ""}
-      </p>
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-xs text-neutral-500">
+          {reading.enteredByUser
+            ? "You typed this code"
+            : `Confidence ${Math.round(reading.confidence * 100)}%`}
+          {reading.fullReading
+            ? ` · ${reading.enteredByUser ? "camera read" : "read"} “${reading.fullReading}”`
+            : ""}
+        </p>
+        {!saved && (
+          <button
+            onClick={onEdit}
+            className="tap-target shrink-0 px-2 text-sm text-sky-400"
+          >
+            Fix code
+          </button>
+        )}
+      </div>
 
       <div className="flex gap-3">
         {saved ? (

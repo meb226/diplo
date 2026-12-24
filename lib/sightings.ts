@@ -16,6 +16,8 @@ export type Sighting = {
   status: string;
   /** True when the user picked from an ambiguous code's candidate list. */
   resolvedByUser: boolean;
+  /** True when the code was typed in. Absent on sightings saved before this existed. */
+  enteredByUser?: boolean;
 };
 
 export type SortKey = "date" | "country";

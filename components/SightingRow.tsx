@@ -82,6 +82,7 @@ export function SightingRow({
             <span className="font-plate tracking-widest">{sighting.code}</span>
             {" · "}
             {formatDate(sighting.date)}
+            {sighting.enteredByUser ? " · typed in" : ""}
             {sighting.resolvedByUser ? " · your pick" : ""}
           </p>
         </div>
