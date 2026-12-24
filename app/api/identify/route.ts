@@ -8,7 +8,7 @@ export const runtime = "nodejs";
 // Every request carries a fresh photo; there is nothing to cache.
 export const dynamic = "force-dynamic";
 
-const MODEL = process.env.DIPLO_MODEL ?? "claude-opus-5";
+const MODEL = process.env.DIPLO_MODEL ?? "claude-sonnet-5-6";
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 
 const ACCEPTED_MEDIA_TYPES = [
@@ -202,6 +202,18 @@ export async function POST(request: Request) {
         message: "The model declined to process that image.",
       },
       { status: 422 },
+    );
+  }
+
+  // Newer than the installed SDK's StopReason type, hence the cast. The output
+  // never matched READING_SCHEMA, so nothing in it can be trusted.
+  if ((response.stop_reason as string) === "schema_enforcement_failed") {
+    return NextResponse.json(
+      {
+        error: "unusable_response",
+        message: "The reading came back garbled. Try again.",
+      },
+      { status: 502 },
     );
   }
 
